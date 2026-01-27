@@ -16,10 +16,11 @@ jobs:
     strategy:
       matrix:
         python-version:
-          - 3.7
-          - 3.8
-          - 3.9
-          - '3.10'
+          - "3.10"
+          - "3.11"
+          - "3.12"
+          - "3.13"
+          - "3.14"
     steps:
       - uses: actions/checkout@v2
       - name: Set up Python v${{ matrix.python-version }}
@@ -43,9 +44,9 @@ jobs:
     steps:
       - uses: actions/checkout@v2
       - uses: actions/setup-python@v2
-        name: Install Python v3.8
+        name: Install Python v3.13
         with:
-          python-version: 3.8
+          python-version: 3.13
       - name: Build sdist
         run: python setup.py sdist
       - uses: actions/upload-artifact@v2
@@ -60,9 +61,9 @@ jobs:
     steps:
       - uses: actions/checkout@v2
       - uses: actions/setup-python@v2
-        name: Install Python v3.8
+        name: Install Python v3.13
         with:
-          python-version: 3.8
+          python-version: 3.13
       - name: Install wheel
         run: python -m pip install --upgrade wheel
       - name: Build wheel

@@ -91,14 +91,14 @@ def main():
         "-m",
         "--min",
         type=str,
-        metavar="N/N%",
+        metavar="N/N%%",
         required=False,
         default=None,
         dest="min",
         help=(
             "Minimum messages translated in each PO file to be considered valid."
             " You can pass either a float number optionally ending in a character"
-            " % to indicate that is a percentage of the total of translated"
+            " %% to indicate that is a percentage of the total of translated"
             " entries in each PO file."
         ),
     )
