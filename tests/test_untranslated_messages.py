@@ -3,6 +3,8 @@
 import contextlib
 import io
 import os
+import subprocess
+import sys
 import uuid
 
 import pytest
@@ -85,3 +87,25 @@ def test_check_untranslated_messages(
 
     for filename in filenames:
         os.remove(filename)
+
+
+def test_help_displays_single_percent():
+    # argparse help strings are %-formatted (so "%%" is needed there), while
+    # metavars are displayed literally on every supported Python version.
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pre_commit_po_hooks.untranslated_messages",
+            "--help",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    output = " ".join(result.stdout.split())
+
+    assert "[-m N/N%]" in output
+    assert "--min N/N%" in output
+    assert "character % to indicate" in output
+    assert "%%" not in output

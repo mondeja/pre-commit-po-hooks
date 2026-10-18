@@ -91,7 +91,7 @@ def main():
         "-m",
         "--min",
         type=str,
-        metavar="N/N%%",
+        metavar="N/N%",
         required=False,
         default=None,
         dest="min",
