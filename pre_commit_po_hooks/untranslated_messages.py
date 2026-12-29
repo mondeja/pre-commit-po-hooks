@@ -98,7 +98,7 @@ def main():
         help=(
             "Minimum messages translated in each PO file to be considered valid."
             " You can pass either a float number optionally ending in a character"
-            " % to indicate that is a percentage of the total of translated"
+            " %% to indicate that is a percentage of the total of translated"
             " entries in each PO file."
         ),
     )
